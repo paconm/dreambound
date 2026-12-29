@@ -166,7 +166,7 @@ export default function Home() {
   }
 
   function save() {
-    localStorage.setItem('dreambound-save-v1', JSON.stringify({ sceneId, history, memories, generatedScene })); setSaved(true);
+    localStorage.setItem('dreambound-save-v1', JSON.stringify({ sceneId, history, memories,elowenBond, generatedScene })); setSaved(true);
   }
   function speak() {
     if (!('speechSynthesis' in window)) return;
