@@ -1,1 +1,23 @@
 
+{
+  "id": "/",
+  "name": "Dreambound — Fantasy Stories",
+  "short_name": "Dreambound",
+  "description": "An immersive fantasy story that remembers your choices.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10101b",
+  "theme_color": "#10101b",
+  "categories": ["books", "entertainment"],
+  "icons": [
+    {
+      "src": "/Icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
+
