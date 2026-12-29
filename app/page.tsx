@@ -106,6 +106,7 @@ export default function Home() {
   const [sceneId, setSceneId] = useState('opening');
   const [history, setHistory] = useState<string[]>([]);
   const [memories, setMemories] = useState<string[]>([]);
+  const [elowenBond, setElowenBond] = useState(0);
   const [mode, setMode] = useState('awake');
   const [modeSetting, setModeSetting] = useState('auto');
   const [voice, setVoice] = useState('Warm fireside storyteller');
