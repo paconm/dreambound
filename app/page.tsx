@@ -142,7 +142,7 @@ export default function Home() {
       generatedScene
     })
   );
-}, [loaded, sceneId, history, memories, generatedScene]);
+}, [loaded, sceneId, history, memories, elowenBond, generatedScene]);
   useEffect(() => { if (modeSetting === 'auto') setMode(getMode()); }, [modeSetting]);
   
   function choose(choice: Choice) {
