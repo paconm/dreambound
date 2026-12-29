@@ -149,6 +149,9 @@ export default function Home() {
 
     setHistory(h => [...h, sceneId]);
     setMemories(m => [...m, choice.memory]);
+    if (choice.memory.includes('Elowen')) {
+  setElowenBond(b => Math.min(100, b + 5));
+}
     setSaved(false);
 
     if (speaking) {
