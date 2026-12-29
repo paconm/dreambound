@@ -123,7 +123,7 @@ export default function Home() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem('dreambound-save-v1');
-      if (raw) { const data = JSON.parse(raw); setSceneId(data.sceneId || 'opening'); setHistory(data.history || []); setMemories(data.memories || []); setGeneratedScene(data.generatedScene || null); }
+      if (raw) { const data = JSON.parse(raw); setSceneId(data.sceneId || 'opening'); setHistory(data.history || []); setMemories(data.memories || []); setElowenBond(data.elowenBond || 0); setGeneratedScene(data.generatedScene || null); }
     } catch {}
     setLoaded(true);
     const update = () => setMode(modeSetting === 'auto' ? getMode() : modeSetting);
