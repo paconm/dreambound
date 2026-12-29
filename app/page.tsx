@@ -138,6 +138,7 @@ export default function Home() {
       sceneId,
       history,
       memories,
+      elowenBond,
       generatedScene
     })
   );
