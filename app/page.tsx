@@ -114,6 +114,7 @@ export default function Home() {
   const [speaking, setSpeaking] = useState(false);
   const [saved, setSaved] = useState(false);
   const [generatedScene, setGeneratedScene] = useState<Scene | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [generating, setGenerating] = useState(false);
   const scene = generatedScene ?? scenes[sceneId] ?? scenes.opening;
   const choices = useMemo(() => mode === 'bedtime' ? scene.choices.slice(0, 2) : scene.choices, [mode, scene]);
@@ -123,9 +124,23 @@ export default function Home() {
       const raw = localStorage.getItem('dreambound-save-v1');
       if (raw) { const data = JSON.parse(raw); setSceneId(data.sceneId || 'opening'); setHistory(data.history || []); setMemories(data.memories || []); setGeneratedScene(data.generatedScene || null); }
     } catch {}
+    setLoaded(true);
     const update = () => setMode(modeSetting === 'auto' ? getMode() : modeSetting);
     update(); const timer = window.setInterval(update, 60000); return () => window.clearInterval(timer);
   }, [modeSetting]);
+  useEffect(() => {
+  if (!loaded) return;
+
+  localStorage.setItem(
+    'dreambound-save-v1',
+    JSON.stringify({
+      sceneId,
+      history,
+      memories,
+      generatedScene
+    })
+  );
+}, [loaded, sceneId, history, memories, generatedScene]);
   useEffect(() => { if (modeSetting === 'auto') setMode(getMode()); }, [modeSetting]);
   
   function choose(choice: Choice) {
