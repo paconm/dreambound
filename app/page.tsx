@@ -127,21 +127,24 @@ export default function Home() {
     update(); const timer = window.setInterval(update, 60000); return () => window.clearInterval(timer);
   }, [modeSetting]);
   useEffect(() => { if (modeSetting === 'auto') setMode(getMode()); }, [modeSetting]);
-  async function choose(choice: Choice) {
+  
+  function choose(choice: Choice) {
     if (generating) return;
-    setHistory(h => [...h, sceneId]); setMemories(m => [...m, choice.memory]); setSaved(false);
-    if (speaking) { window.speechSynthesis.cancel(); setSpeaking(false); }
-    setGenerating(true);
-    try {
-      const response = await fetch('/api/story', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ currentScene: scene, selectedChoice: choice, memories, mode }) });
-      if (!response.ok) throw new Error('AI story service unavailable');
-      const data = await response.json();
-      if (!data.scene?.title || !Array.isArray(data.scene.choices)) throw new Error('Invalid generated scene');
-      setGeneratedScene(data.scene); setSceneId('generated');
-    } catch {
-      setGeneratedScene(null); setSceneId(choice.next);
-    } finally { setGenerating(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+    setHistory(h => [...h, sceneId]);
+    setMemories(m => [...m, choice.memory]);
+    setSaved(false);
+
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+    }
+
+    setGeneratedScene(null);
+    setSceneId(choice.next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
   function save() {
     localStorage.setItem('dreambound-save-v1', JSON.stringify({ sceneId, history, memories, generatedScene })); setSaved(true);
   }
